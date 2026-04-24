@@ -8,7 +8,7 @@ import pygame
 
 
 # =====================================================
-# DoReMi Hands
+# BitTrain
 # 5 Lane + LA/SI Combo + Embedded Camera Preview
 #
 # 기본 5칸: 도 레 미 파 솔
@@ -513,7 +513,7 @@ def draw_camera_preview(screen, camera_surface, small_font):
     label_surface.fill((0, 0, 0))
     screen.blit(label_surface, (preview_x, preview_y))
 
-    camera_label = small_font.render("Hand Camera", True, (255, 255, 255))
+    camera_label = small_font.render("BitTrain Camera", True, (255, 255, 255))
     screen.blit(camera_label, (preview_x + 10, preview_y + 6))
 
 
@@ -527,7 +527,7 @@ def main():
     pygame.mixer.set_num_channels(32)
 
     screen = pygame.display.set_mode((WIDTH, HEIGHT))
-    pygame.display.set_caption("DoReMi Hands - BGM Piano Tiles")
+    pygame.display.set_caption("BitTrain - Camera Rhythm Game")
 
     clock = pygame.time.Clock()
 
