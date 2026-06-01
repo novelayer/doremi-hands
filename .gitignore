@@ -1,0 +1,23 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# macOS
+.DS_Store
+
+# Personal save data
+save_data.json
+
+# IDE / editor
+.vscode/
+.idea/
+
+# Logs
+*.log
