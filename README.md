@@ -1,29 +1,226 @@
 # BitTrain
 
-## 팀명
-zero:2
+Team: zero:2
 
-## 프로젝트 개요
+BitTrain is a camera-based finger recognition rhythm game built with Python, Pygame, OpenCV, MediaPipe, and NumPy.
 
-BitTrain은 Python 기반의 Pygame, OpenCV, MediaPipe를 활용하여 제작한 카메라 기반 손가락 인식 음악 리듬 게임입니다.
+## Project Description
 
-최근 게임은 단순한 키보드나 마우스 입력을 넘어 다양한 방식의 인터페이스로 발전하고 있습니다. 특히 카메라를 활용한 입력 방식은 사용자의 움직임을 직접 반영할 수 있다는 점에서 새로운 상호작용 방식으로 주목받고 있습니다.
+BitTrain is an interactive rhythm game where players match falling train-note tiles on a judgement line.
 
-저희 팀은 이러한 흐름에 맞춰 기존 피아노 타일 게임을 카메라 기반 입력 방식으로 새롭게 구현하고자 하였습니다. 사용자는 웹캠 앞에서 손가락을 움직이며 내려오는 타일의 타이밍에 맞춰 입력하고, 게임은 손가락 움직임을 인식하여 점수와 콤보를 계산합니다.
+The game supports three input styles:
 
-초기 기획은 OpenCV 색상 인식을 활용하여 손가락에 붙인 색상 마커를 추적하는 방식이었습니다. 이후 구현 과정에서 손가락 인식의 정확도와 사용 편의성을 높이기 위해 MediaPipe 손 관절 인식 방식을 적용하였습니다. 이를 통해 별도의 색상 마커 없이도 손가락 접힘을 인식하여 게임 입력으로 사용할 수 있도록 발전시켰습니다.
+- Finger gesture input using a webcam
+- Keyboard input
+- Mouse input for menu selection
 
-## 프로젝트 제목
+A webcam improves the original hand-recognition experience, but it is not required to play. If a camera is unavailable, BitTrain shows a camera-off message and can still be played with keyboard and mouse.
 
-BitTrain - 카메라 기반 손가락 인식 음악 리듬 게임
+## Final Gameplay Flow
 
-## 기획 의도
+```text
+Lobby
+→ Theme Select
+→ Music Select
+→ Difficulty Select
+→ Countdown
+→ Gameplay
+→ Result
+```
 
-기존 피아노 타일 게임은 보통 키보드, 마우스, 터치 입력으로 조작합니다. 하지만 BitTrain은 웹캠을 통해 사용자의 손가락 움직임을 직접 게임 조작에 연결합니다.
+## Main Features
 
-이를 통해 영상처리 기술이 단순한 이미지 분석을 넘어 실제 사용자 인터페이스로 활용될 수 있음을 보여주고자 하였습니다. 또한 사용자의 신체 움직임을 직접 반영하는 방식으로 게임을 구성하여 보다 직관적인 상호작용 가능성을 탐색하는 것을 목표로 하였습니다.
+- Camera-based finger recognition with MediaPipe
+- Keyboard fallback input for full gameplay
+- Mouse click support for menu selection
+- Hand cursor dwell selection
+- Thumb gesture back control in submenus
+- 5-lane rhythm game screen
+- Train rail style lane design
+- Falling tap notes and long notes
+- Train-themed tile graphics by theme
+- PERFECT / GOOD / MISS / HOLD judgement
+- Score, combo, max combo, miss count
+- Result screen with accuracy and rank calculation
+- Local best score saving
+- Lobby screen
+- Theme selection: POP, K-POP, J-POP
+- Music selection screen with track cards
+- Difficulty selection: Easy, Normal, Hard
+- Music volume setting: OFF / LOW / MID / HIGH
+- Pause and resume
+- Countdown before gameplay
+- Camera error handling
+- Audio error handling
+- Korean, English, and Japanese UI text
 
-## 사용 기술
+## Themes and Music
+
+BitTrain includes three visual/music themes.
+
+```text
+POP   → USA METRO
+K-POP → KOREA NEO RAIL
+J-POP → JAPAN CITY LINE
+```
+
+Each theme supports two music tracks.
+
+```text
+assets/
+└── music/
+    ├── pop_stage_1.ogg
+    ├── pop_stage_2.ogg
+    ├── kpop_stage_1.ogg
+    ├── kpop_stage_2.ogg
+    ├── jpop_stage_1.ogg
+    └── jpop_stage_2.ogg
+```
+
+If a music file is missing, the game displays `FILE MISSING` instead of crashing.
+
+## Finger Controls
+
+- DO: Thumb fold
+- RE: Index finger fold
+- MI: Middle finger fold
+- FA: Ring finger fold
+- SOL: Pinky finger fold
+- LA: Index + Middle fold together
+- SI: Ring + Pinky fold together
+
+## Keyboard Controls
+
+### Note Input
+
+- 1 or Z: DO
+- 2 or X: RE
+- 3 or C: MI
+- 4 or V: FA
+- 5 or B: SOL
+- 6 or N: LA
+- 7 or M: SI
+
+### Combination Input
+
+- RE + MI held together can also work as LA
+- FA + SOL held together can also work as SI
+
+### Long Notes
+
+For long notes, press the correct key at the judgement line and keep holding it until the long note ends.
+
+Example:
+
+```text
+DO long note
+→ press and hold 1 or Z
+→ release after the long note ends
+```
+
+## Menu Controls
+
+- Arrow keys / W, S: Move menu selection
+- Enter / Space: Select
+- Number keys 1~9: Select menu item directly
+- Mouse click: Select button
+- Hand cursor dwell: Select button
+- Thumb gesture: Back in submenus
+- ESC / Backspace: Back
+- Q: Return to lobby, or quit from lobby
+
+## Gameplay Controls
+
+- Finger gestures: Judge notes
+- 1~7 or Z~M keys: Judge notes
+- Hold keys for long notes
+- P / ESC: Pause
+- R: Restart
+
+## Installation
+
+Python 3.10~3.12 is recommended for the best compatibility with MediaPipe.
+
+```bash
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+On macOS, use:
+
+```bash
+python3 -m pip install --upgrade pip
+python3 -m pip install -r requirements.txt
+```
+
+## How to Run
+
+Windows:
+
+```bash
+python main.py
+```
+
+macOS:
+
+```bash
+python3 main.py
+```
+
+## Required Project Structure
+
+```text
+BitTrain/
+├── main.py
+├── game.py
+├── camera_input.py
+├── settings.py
+├── storage.py
+├── ui.py
+├── requirements.txt
+├── README.md
+├── save_data.json
+└── assets/
+    ├── images/
+    │   └── bittrain_bg.png
+    └── music/
+        ├── pop_stage_1.ogg
+        ├── pop_stage_2.ogg
+        ├── kpop_stage_1.ogg
+        ├── kpop_stage_2.ogg
+        ├── jpop_stage_1.ogg
+        └── jpop_stage_2.ogg
+```
+
+`save_data.json` is created or updated automatically and stores local best scores.
+
+## File Roles
+
+### main.py
+
+Starts the game by creating and running the `BitTrainGame` object.
+
+### game.py
+
+Controls the main game flow, including the lobby, theme selection, music selection, difficulty selection, countdown, gameplay, pause screen, result screen, music playback, score system, tile spawning, and judgement logic.
+
+### camera_input.py
+
+Handles webcam input, MediaPipe hand tracking, finger gesture detection, hand cursor movement, input stabilization, and thumb-based back gesture control.
+
+### settings.py
+
+Stores game constants such as screen size, FPS, themes, difficulty values, music data, note definitions, UI text, and save path settings.
+
+### storage.py
+
+Manages local best score saving and loading.
+
+### ui.py
+
+Contains reusable UI functions and classes such as buttons, panels, text shadows, gradients, color utilities, and layout helpers.
+
+## Required Libraries
 
 - Python
 - Pygame
@@ -31,64 +228,16 @@ BitTrain - 카메라 기반 손가락 인식 음악 리듬 게임
 - MediaPipe
 - NumPy
 
-## 팀 구성 및 역할
+## Compatibility Notes
 
-| 이름 | 역할 |
-|---|---|
-| 정우진 | 프로젝트 기획, 게임 구조 설계, OpenCV 구현 |
-| 최지성 | 팀장, 게임 이미지 파일 제작, 아이디어 제공 |
-| 허성민 | 테스트 및 오류 수정, 점수 시스템 및 게임 오버 기능 구현, 아이디어 제공 |
+- The game can run without a camera.
+- If no camera is available, keyboard and mouse controls still work.
+- On macOS, camera permission may need to be enabled in System Settings.
+- On Windows, an external webcam may be required for finger recognition.
+- If audio initialization fails, the game should continue without music.
+- Music files should be placed in `assets/music/`.
+- Use OGG audio files for stable Pygame playback.
 
-## 주요 기능
+## Team
 
-### 1. 웹캠 기반 입력 기능
-OpenCV를 활용하여 웹캠 영상을 받아오고, 게임 화면 안에 카메라 미리보기를 표시합니다. 사용자는 자신의 손이 제대로 인식되고 있는지 확인하면서 게임을 진행할 수 있습니다.
-
-### 2. 손가락 인식 기능
-MediaPipe를 활용하여 손가락 관절 위치를 인식하고, 어떤 손가락이 접혔는지 판단합니다. 이를 통해 키보드나 마우스 대신 실제 손가락 움직임을 게임 입력으로 사용할 수 있습니다.
-
-### 3. 음악 리듬 게임 기능
-Pygame을 활용하여 피아노 타일 방식의 게임 화면을 구현했습니다. 타일은 음악 박자에 맞춰 위에서 아래로 내려오며, 사용자는 판정선에 맞춰 손가락을 접어 입력합니다.
-
-### 4. BGM 자동 재생 기능
-게임 중 배경 멜로디가 자동으로 재생됩니다. 타일을 맞추거나 놓치는 것과 관계없이 음악은 계속 흐르도록 구현하여, 사용자가 음악에 맞춰 플레이하는 리듬 게임의 느낌을 살렸습니다.
-
-### 5. 음계 입력 기능
-
-| 음 | 입력 방법 |
-|---|---|
-| 도 | 엄지 접기 |
-| 레 | 검지 접기 |
-| 미 | 중지 접기 |
-| 파 | 약지 접기 |
-| 솔 | 새끼손가락 접기 |
-| 라 | 검지 + 중지 동시에 접기 |
-| 시 | 약지 + 새끼손가락 동시에 접기 |
-
-### 6. 점수 및 판정 기능
-타일이 판정선에 도착했을 때 알맞은 손가락 입력이 들어오면 PERFECT 또는 GOOD 판정을 받습니다. 성공 시 점수와 콤보가 증가하고, 판정선과 해당 칸이 초록색으로 바뀌어 성공 여부를 시각적으로 확인할 수 있습니다.
-
-### 7. 게임 오버 및 재시작 기능
-타일을 놓치면 Miss가 증가하고, 일정 횟수 이상 놓치면 게임이 종료됩니다. 게임 종료 후 R, Space, Enter 또는 마우스 클릭으로 다시 시작할 수 있습니다.
-
-### 8. 키보드 보조 입력 기능
-
-| 키 | 음 |
-|---|---|
-| 1 | 도 |
-| 2 | 레 |
-| 3 | 미 |
-| 4 | 파 |
-| 5 | 솔 |
-| 6 | 라 |
-| 7 | 시 |
-| ESC | 종료 |
-| R / Space / Enter | 게임오버 후 다시 시작 |
-
-## 실행 방법
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-python main.py
+zero:2
